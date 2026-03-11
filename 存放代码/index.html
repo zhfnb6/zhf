@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吃什么选择器 - 告别选择困难症</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ 吃什么选择器</h1>
+            <p class="subtitle">让命运决定你今天吃什么</p>
+        </header>
+
+        <main>
+            <!-- 转盘区域 -->
+            <div class="wheel-container">
+                <div class="wheel-wrapper">
+                    <canvas id="wheel" width="400" height="400"></canvas>
+                    <div class="pointer">▼</div>
+                </div>
+                <div class="wheel-controls">
+                    <button id="spinBtn" class="spin-btn">开始选择</button>
+                    <button id="soundToggle" class="sound-btn" title="开启/关闭音效">🔇</button>
+                </div>
+            </div>
+
+            <!-- 结果展示 -->
+            <div id="result" class="result hidden">
+                <div class="result-content">
+                    <span class="result-label">今天吃：</span>
+                    <span id="resultText" class="result-text"></span>
+                </div>
+            </div>
+
+            <!-- 选项管理 -->
+            <div class="options-section">
+                <h2>📋 选项列表</h2>
+                <div class="input-group">
+                    <input type="text" id="newOption" placeholder="添加新选项（如：火锅、烧烤、披萨...）" maxlength="20">
+                    <button id="voiceBtn" class="voice-btn" title="语音输入">
+                        <span class="voice-icon">🎤</span>
+                        <span class="voice-waves">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+                    <button id="addBtn" class="add-btn">添加</button>
+                </div>
+                <div id="voiceStatus" class="voice-status hidden">
+                    <span class="status-text">正在聆听...</span>
+                    <span class="recognized-text"></span>
+                </div>
+                <div id="optionsList" class="options-list"></div>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="chinese">中餐</button>
+                    <button class="preset-btn" data-preset="western">西餐</button>
+                    <button class="preset-btn" data-preset="fastfood">快餐</button>
+                    <button class="preset-btn" data-preset="snack">小吃</button>
+                </div>
+            </div>
+
+            <!-- 快捷二选一 -->
+            <div class="quick-choice">
+                <h2>⚡ 快速二选一</h2>
+                <div class="quick-inputs">
+                    <input type="text" id="optionA" placeholder="选项 A">
+                    <span class="vs">VS</span>
+                    <input type="text" id="optionB" placeholder="选项 B">
+                </div>
+                <button id="quickDecideBtn" class="quick-btn">帮我选</button>
+                <div id="quickResult" class="quick-result"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🎯 选择困难症的救星</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
